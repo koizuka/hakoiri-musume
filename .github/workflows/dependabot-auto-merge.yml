@@ -7,6 +7,8 @@ name: Dependabot auto-merge
 # - the PR updates GitHub Actions (verified by the CI run itself).
 # Anything else that can change the built app (React, UI primitives,
 # Tailwind, bundler) stays manual.
+# Any semver-patch update is also auto-merged, whatever the dependency
+# (CI still has to pass).
 # The PR is merged only after the required status checks pass.
 #
 # Auto-merge is enabled with a GitHub App installation token instead of
@@ -41,6 +43,7 @@ jobs:
         env:
           ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
           NAMES: ${{ steps.meta.outputs.dependency-names }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
         run: |
           if [[ "$ECOSYSTEM" == "github_actions" ]]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
@@ -59,7 +62,7 @@ jobs:
           IFS=',' read -ra names <<< "$NAMES"
           for name in "${names[@]}"; do
             name="${name//[[:space:]]/}"
-            if [[ ! "$name" =~ $allowed ]]; then
+            if [[ "$UPDATE_TYPE" != 'version-update:semver-patch' && ! "$name" =~ $allowed ]]; then
               echo "Not in the allow-list, leaving for manual review: $name"
               ok=false
             fi
