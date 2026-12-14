@@ -7,8 +7,8 @@ name: Dependabot auto-merge
 # - the PR updates GitHub Actions (verified by the CI run itself).
 # Anything else that can change the built app (React, UI primitives,
 # Tailwind, bundler) stays manual.
-# Any semver-patch update is also auto-merged, whatever the dependency
-# (CI still has to pass).
+# Exception to the rules above: any semver-patch update is auto-merged,
+# whatever the dependency (CI still has to pass).
 # The PR is merged only after the required status checks pass.
 #
 # Auto-merge is enabled with a GitHub App installation token instead of
